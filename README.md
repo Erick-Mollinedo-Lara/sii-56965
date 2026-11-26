@@ -86,6 +86,34 @@ Implementar un mecanismo de Comunicación Entre Procesos (IPC) mediante proyecci
 4. **Integración en CMake (`CMakeLists.txt`):**
    * Incorporación del nuevo ejecutable mediante `add_executable(bot ...)` junto a sus fuentes dependientes (`Plano.cpp`, `Vector2D.cpp`, `Esfera.cpp`, `Raqueta.cpp`) y enlace con las librerías `glut GL GLU`.
 
+
+## PRÁCTICA 4: Concurrencia, Arquitectura Cliente-Servidor (FIFOs e Hilos)
+
+Objetivo
+
+Separar el juego principal en dos procesos independientes (servidor y cliente), comunicándolos de forma bidireccional mediante dos tuberías con nombre (FIFO) y utilizando hilos (pthread) para gestionar la recepción concurrente de comandos sin bloquear la ejecución gráfica.
+
+Tareas y Cambios Realizados
+
+Separación en arquitectura Cliente-Servidor (MundoServidor, MundoCliente, servidor.cpp, cliente.cpp):
+
+División de Mundo y tenis en dos ejecutables independientes: servidor (encargado de las físicas, colisiones y comunicación con logger) y cliente (encargado de la captura de teclado, renderizado espejo y comunicación por mmap con bot).
+Eliminación de los ficheros originales (Mundo.h, Mundo.cpp, tenis.cpp) tras completar la separación.
+
+Envío de coordenadas del Servidor al Cliente (FIFO 1):
+
+Creación y apertura de la tubería /tmp/fifo_coord desde MundoServidor::Init() en modo escritura y desde MundoCliente::Init() en modo lectura.
+Serialización y envío continuo en OnTimer() de las coordenadas de la pelota, ambas raquetas y los marcadores mediante sprintf() y write(), y reconstrucción en el cliente con read() y sscanf().
+
+Envío de teclas del Cliente al Servidor mediante hilos (FIFO 2 y pthread):
+
+Creación de la segunda tubería /tmp/fifo_teclas desde el cliente en modo escritura y apertura en modo lectura desde el servidor.
+En MundoCliente::OnKeyboardDown(), envío de las pulsaciones de teclado (humanas y generadas por el bot) hacia el servidor.
+En MundoServidor, creación de un hilo concurrente (pthread_create) ejecutando hilo_comandos() y RecibeComandosJugador() en bucle infinito para leer las teclas de forma bloqueante sin detener el motor gráfico ni las físicas.
+
+Integración en CMake (CMakeLists.txt):
+
+Sustitución del ejecutable tenis por los nuevos objetivos servidor y cliente, enlazando la biblioteca pthread junto a glut GL GLU en el servidor.
 ##  Compilación y Ejecución
 
 ### 1. Compilación (CMake + Make)

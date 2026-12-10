@@ -10,11 +10,11 @@ SET(COMMON_SRCS
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
 
 # 1. Ejecutable del SERVIDOR (con pthread)
-ADD_EXECUTABLE(servidor servidor.cpp MundoServidor.cpp ${COMMON_SRCS})
+ADD_EXECUTABLE(servidor servidor.cpp MundoServidor.cpp Socket.cpp ${COMMON_SRCS})
 TARGET_LINK_LIBRARIES(servidor glut GL GLU pthread)
 
 # 2. Ejecutable del CLIENTE
-ADD_EXECUTABLE(cliente cliente.cpp MundoCliente.cpp ${COMMON_SRCS})
+ADD_EXECUTABLE(cliente cliente.cpp MundoCliente.cpp Socket.cpp ${COMMON_SRCS})
 TARGET_LINK_LIBRARIES(cliente glut GL GLU)
 
 # 3. Ejecutable del logger (FIFO)

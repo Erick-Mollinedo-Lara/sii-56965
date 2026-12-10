@@ -97,10 +97,24 @@ src/CMakeFiles/cliente.dir/MundoCliente.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cliente.dir/MundoCliente.cpp.s"
 	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/erick/Escritorio/practicas/sii-56965/workspace/src/MundoCliente.cpp -o CMakeFiles/cliente.dir/MundoCliente.cpp.s
 
+src/CMakeFiles/cliente.dir/Socket.cpp.o: src/CMakeFiles/cliente.dir/flags.make
+src/CMakeFiles/cliente.dir/Socket.cpp.o: /home/erick/Escritorio/practicas/sii-56965/workspace/src/Socket.cpp
+src/CMakeFiles/cliente.dir/Socket.cpp.o: src/CMakeFiles/cliente.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/CMakeFiles/cliente.dir/Socket.cpp.o"
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/cliente.dir/Socket.cpp.o -MF CMakeFiles/cliente.dir/Socket.cpp.o.d -o CMakeFiles/cliente.dir/Socket.cpp.o -c /home/erick/Escritorio/practicas/sii-56965/workspace/src/Socket.cpp
+
+src/CMakeFiles/cliente.dir/Socket.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/cliente.dir/Socket.cpp.i"
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/erick/Escritorio/practicas/sii-56965/workspace/src/Socket.cpp > CMakeFiles/cliente.dir/Socket.cpp.i
+
+src/CMakeFiles/cliente.dir/Socket.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/cliente.dir/Socket.cpp.s"
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/erick/Escritorio/practicas/sii-56965/workspace/src/Socket.cpp -o CMakeFiles/cliente.dir/Socket.cpp.s
+
 src/CMakeFiles/cliente.dir/Esfera.cpp.o: src/CMakeFiles/cliente.dir/flags.make
 src/CMakeFiles/cliente.dir/Esfera.cpp.o: /home/erick/Escritorio/practicas/sii-56965/workspace/src/Esfera.cpp
 src/CMakeFiles/cliente.dir/Esfera.cpp.o: src/CMakeFiles/cliente.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object src/CMakeFiles/cliente.dir/Esfera.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object src/CMakeFiles/cliente.dir/Esfera.cpp.o"
 	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/cliente.dir/Esfera.cpp.o -MF CMakeFiles/cliente.dir/Esfera.cpp.o.d -o CMakeFiles/cliente.dir/Esfera.cpp.o -c /home/erick/Escritorio/practicas/sii-56965/workspace/src/Esfera.cpp
 
 src/CMakeFiles/cliente.dir/Esfera.cpp.i: cmake_force
@@ -114,7 +128,7 @@ src/CMakeFiles/cliente.dir/Esfera.cpp.s: cmake_force
 src/CMakeFiles/cliente.dir/Plano.cpp.o: src/CMakeFiles/cliente.dir/flags.make
 src/CMakeFiles/cliente.dir/Plano.cpp.o: /home/erick/Escritorio/practicas/sii-56965/workspace/src/Plano.cpp
 src/CMakeFiles/cliente.dir/Plano.cpp.o: src/CMakeFiles/cliente.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object src/CMakeFiles/cliente.dir/Plano.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object src/CMakeFiles/cliente.dir/Plano.cpp.o"
 	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/cliente.dir/Plano.cpp.o -MF CMakeFiles/cliente.dir/Plano.cpp.o.d -o CMakeFiles/cliente.dir/Plano.cpp.o -c /home/erick/Escritorio/practicas/sii-56965/workspace/src/Plano.cpp
 
 src/CMakeFiles/cliente.dir/Plano.cpp.i: cmake_force
@@ -128,7 +142,7 @@ src/CMakeFiles/cliente.dir/Plano.cpp.s: cmake_force
 src/CMakeFiles/cliente.dir/Raqueta.cpp.o: src/CMakeFiles/cliente.dir/flags.make
 src/CMakeFiles/cliente.dir/Raqueta.cpp.o: /home/erick/Escritorio/practicas/sii-56965/workspace/src/Raqueta.cpp
 src/CMakeFiles/cliente.dir/Raqueta.cpp.o: src/CMakeFiles/cliente.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object src/CMakeFiles/cliente.dir/Raqueta.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object src/CMakeFiles/cliente.dir/Raqueta.cpp.o"
 	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/cliente.dir/Raqueta.cpp.o -MF CMakeFiles/cliente.dir/Raqueta.cpp.o.d -o CMakeFiles/cliente.dir/Raqueta.cpp.o -c /home/erick/Escritorio/practicas/sii-56965/workspace/src/Raqueta.cpp
 
 src/CMakeFiles/cliente.dir/Raqueta.cpp.i: cmake_force
@@ -142,7 +156,7 @@ src/CMakeFiles/cliente.dir/Raqueta.cpp.s: cmake_force
 src/CMakeFiles/cliente.dir/Vector2D.cpp.o: src/CMakeFiles/cliente.dir/flags.make
 src/CMakeFiles/cliente.dir/Vector2D.cpp.o: /home/erick/Escritorio/practicas/sii-56965/workspace/src/Vector2D.cpp
 src/CMakeFiles/cliente.dir/Vector2D.cpp.o: src/CMakeFiles/cliente.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object src/CMakeFiles/cliente.dir/Vector2D.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object src/CMakeFiles/cliente.dir/Vector2D.cpp.o"
 	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT src/CMakeFiles/cliente.dir/Vector2D.cpp.o -MF CMakeFiles/cliente.dir/Vector2D.cpp.o.d -o CMakeFiles/cliente.dir/Vector2D.cpp.o -c /home/erick/Escritorio/practicas/sii-56965/workspace/src/Vector2D.cpp
 
 src/CMakeFiles/cliente.dir/Vector2D.cpp.i: cmake_force
@@ -157,6 +171,7 @@ src/CMakeFiles/cliente.dir/Vector2D.cpp.s: cmake_force
 cliente_OBJECTS = \
 "CMakeFiles/cliente.dir/cliente.cpp.o" \
 "CMakeFiles/cliente.dir/MundoCliente.cpp.o" \
+"CMakeFiles/cliente.dir/Socket.cpp.o" \
 "CMakeFiles/cliente.dir/Esfera.cpp.o" \
 "CMakeFiles/cliente.dir/Plano.cpp.o" \
 "CMakeFiles/cliente.dir/Raqueta.cpp.o" \
@@ -167,13 +182,14 @@ cliente_EXTERNAL_OBJECTS =
 
 cliente: src/CMakeFiles/cliente.dir/cliente.cpp.o
 cliente: src/CMakeFiles/cliente.dir/MundoCliente.cpp.o
+cliente: src/CMakeFiles/cliente.dir/Socket.cpp.o
 cliente: src/CMakeFiles/cliente.dir/Esfera.cpp.o
 cliente: src/CMakeFiles/cliente.dir/Plano.cpp.o
 cliente: src/CMakeFiles/cliente.dir/Raqueta.cpp.o
 cliente: src/CMakeFiles/cliente.dir/Vector2D.cpp.o
 cliente: src/CMakeFiles/cliente.dir/build.make
 cliente: src/CMakeFiles/cliente.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX executable ../cliente"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable ../cliente"
 	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build/src && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/cliente.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

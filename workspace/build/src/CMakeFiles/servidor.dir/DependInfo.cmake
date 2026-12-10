@@ -12,6 +12,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/erick/Escritorio/practicas/sii-56965/workspace/src/MundoServidor.cpp" "src/CMakeFiles/servidor.dir/MundoServidor.cpp.o" "gcc" "src/CMakeFiles/servidor.dir/MundoServidor.cpp.o.d"
   "/home/erick/Escritorio/practicas/sii-56965/workspace/src/Plano.cpp" "src/CMakeFiles/servidor.dir/Plano.cpp.o" "gcc" "src/CMakeFiles/servidor.dir/Plano.cpp.o.d"
   "/home/erick/Escritorio/practicas/sii-56965/workspace/src/Raqueta.cpp" "src/CMakeFiles/servidor.dir/Raqueta.cpp.o" "gcc" "src/CMakeFiles/servidor.dir/Raqueta.cpp.o.d"
+  "/home/erick/Escritorio/practicas/sii-56965/workspace/src/Socket.cpp" "src/CMakeFiles/servidor.dir/Socket.cpp.o" "gcc" "src/CMakeFiles/servidor.dir/Socket.cpp.o.d"
   "/home/erick/Escritorio/practicas/sii-56965/workspace/src/Vector2D.cpp" "src/CMakeFiles/servidor.dir/Vector2D.cpp.o" "gcc" "src/CMakeFiles/servidor.dir/Vector2D.cpp.o.d"
   "/home/erick/Escritorio/practicas/sii-56965/workspace/src/servidor.cpp" "src/CMakeFiles/servidor.dir/servidor.cpp.o" "gcc" "src/CMakeFiles/servidor.dir/servidor.cpp.o.d"
   )

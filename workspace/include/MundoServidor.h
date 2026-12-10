@@ -8,6 +8,7 @@
 #include <vector>
 #include "Plano.h"
 #include <pthread.h>
+#include "Socket.h"
 #if _MSC_VER > 1000
 #pragma once
 #endif // _MSC_VER > 1000
@@ -19,8 +20,8 @@ class CMundo
 {
 protected:
 
-int fd_coord;    // Tubería 1: Servidor -> Cliente (coordenadas)
-int fd_teclas;   // Tubería 2: Cliente -> Servidor (teclas)
+Socket servidor;
+Socket conexion;
 pthread_t thid1; // Hilo para recibir teclas sin bloquear
 
 public:

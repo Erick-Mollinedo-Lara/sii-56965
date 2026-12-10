@@ -21,20 +21,13 @@
 CMundo::CMundo()
 {
 memoriaCompartida = NULL;
-    fd_coord = -1;
-    fd_teclas = -1;
+    
     Init();
 }
 
 CMundo::~CMundo()
 {
-if (fd_coord != -1) {
-        close(fd_coord);
-    }
-    if (fd_teclas != -1) {
-        close(fd_teclas);
-        unlink("/tmp/fifo_teclas");
-    }
+cliente.Close();
 }
 
 void CMundo::InitGL()
@@ -126,21 +119,20 @@ void CMundo::OnDraw()
 	glutSwapBuffers();
 }
 
+
 void CMundo::OnTimer(int value)
 {
-	
-    // 1. Leer coordenadas y puntos enviados por el servidor (FIFO 1)
-    if (fd_coord != -1) {
-        char cad[200];
-        int n = read(fd_coord, cad, sizeof(cad));
-        if (n > 0) {
-            sscanf(cad, "%f %f %f %f %f %f %f %f %f %f %d %d",
-                   &esfera.centro.x, &esfera.centro.y,
-                   &jugador1.x1, &jugador1.y1, &jugador1.x2, &jugador1.y2,
-                   &jugador2.x1, &jugador2.y1, &jugador2.x2, &jugador2.y2,
-                   &puntos1, &puntos2);
-        }
+    // 1. Recibir coordenadas y puntos del servidor por Socket
+    char cad[200];
+    int n = cliente.Receive(cad, sizeof(cad));
+    if (n > 0) {
+        sscanf(cad, "%f %f %f %f %f %f %f %f %f %f %d %d",
+               &esfera.centro.x, &esfera.centro.y,
+               &jugador1.x1, &jugador1.y1, &jugador1.x2, &jugador1.y2,
+               &jugador2.x1, &jugador2.y1, &jugador2.x2, &jugador2.y2,
+               &puntos1, &puntos2);
     }
+
     // 2. Comunicar posiciones al bot (mmap) y reenviar su acción al servidor
     if (memoriaCompartida != NULL && memoriaCompartida != MAP_FAILED) {
         memoriaCompartida->esfera = esfera;
@@ -156,27 +148,23 @@ void CMundo::OnTimer(int value)
 }
 
 
-void CMundo::OnKeyboardDown(unsigned char key, int x, int y)
+	void CMundo::OnKeyboardDown(unsigned char key, int x, int y)
 {
-	if (fd_teclas != -1) {
-        char cad[10];
-        sprintf(cad, "%c", key);
-        write(fd_teclas, cad, strlen(cad) + 1);
-    }
+    char cad[10];
+    sprintf(cad, "%c", key);
+    cliente.Send(cad, strlen(cad) + 1);
 }
+
 
 void CMundo::Init()
 {
-
-
-
 	Plano p;
-//pared inferior
+	// pared inferior
 	p.x1=-7;p.y1=-5;
 	p.x2=7;p.y2=-5;
 	paredes.push_back(p);
 
-//superior
+	// superior
 	p.x1=-7;p.y1=5;
 	p.x2=7;p.y2=5;
 	paredes.push_back(p);
@@ -189,49 +177,46 @@ void CMundo::Init()
 	fondo_dcho.x1=7;fondo_dcho.y1=-5;
 	fondo_dcho.x2=7;fondo_dcho.y2=5;
 
-	//a la izq
+	// a la izq
 	jugador1.g=0;
 	jugador1.x1=-6;jugador1.y1=-1;
 	jugador1.x2=-6;jugador1.y2=1;
 
-	//a la dcha
+	// a la dcha
 	jugador2.g=0;
 	jugador2.x1=6;jugador2.y1=-1;
 	jugador2.x2=6;jugador2.y2=1;
-	
-	
-	
-	// 1. Abrir tubería Servidor -> Cliente (Coordenadas) en modo lectura
-std::cout << "Cliente esperando al servidor..." << std::endl;
-while ((fd_coord = open("/tmp/fifo_coord", O_RDONLY)) == -1) {
-    usleep(10000);
-}
 
-// 2. Crear y abrir tubería Cliente -> Servidor (Teclas) en modo escritura
-mkfifo("/tmp/fifo_teclas", 0666);
-fd_teclas = open("/tmp/fifo_teclas", O_WRONLY);
-std::cout << "Cliente conectado al servidor." << std::endl;
-	
-	    // --- CREACIÓN DE MEMORIA COMPARTIDA CON MMAP ---
-    int fd = open("/tmp/memoria_tenis", O_RDWR | O_CREAT | O_TRUNC, 0666);
-    if (fd != -1) {
-        ftruncate(fd, sizeof(DatosMemCompartida));
-        
-        // ¡OJO: Asignamos a this->memoriaCompartida (sin poner "DatosMemCompartida*" delante)!
-        this->memoriaCompartida = (DatosMemCompartida*) mmap(NULL, sizeof(DatosMemCompartida), 
-                                                             PROT_READ | PROT_WRITE, 
-                                                             MAP_SHARED, fd, 0);
-        close(fd);
+	// --- CONEXIÓN POR SOCKET CON EL SERVIDOR (PRÁCTICA 5) ---
+	char nombre[100];
+	std::cout << "Introduce tu nombre de jugador: ";
+	std::cin >> nombre;
 
-        if (this->memoriaCompartida != MAP_FAILED) {
-            this->memoriaCompartida->accion = 0;
-            std::cout << "Memoria compartida creada y proyectada con exito." << std::endl;
-        } else {
-            this->memoriaCompartida = NULL;
-            perror("Error en mmap");
-        }
-    } else {
-        perror("Error al abrir /tmp/memoria_tenis");
-    }
-	
+	char ip[] = "127.0.0.1";
+	if (cliente.Connect(ip, 5000) == -1) {
+		std::cerr << "Error al conectar con el servidor." << std::endl;
+	} else {
+		std::cout << "Conectado al servidor." << std::endl;
+		cliente.Send(nombre, strlen(nombre) + 1);
+	}
+
+	// --- CREACIÓN DE MEMORIA COMPARTIDA CON MMAP (BOT - PRÁCTICA 3) ---
+	int fd = open("/tmp/memoria_tenis", O_RDWR | O_CREAT | O_TRUNC, 0666);
+	if (fd != -1) {
+		ftruncate(fd, sizeof(DatosMemCompartida));
+		this->memoriaCompartida = (DatosMemCompartida*) mmap(NULL, sizeof(DatosMemCompartida),
+															 PROT_READ | PROT_WRITE,
+															 MAP_SHARED, fd, 0);
+		close(fd);
+
+		if (this->memoriaCompartida != MAP_FAILED) {
+			this->memoriaCompartida->accion = 0;
+			std::cout << "Memoria compartida creada y proyectada con exito." << std::endl;
+		} else {
+			this->memoriaCompartida = NULL;
+			perror("Error en mmap");
+		}
+	} else {
+		perror("Error al abrir /tmp/memoria_tenis");
+	}
 }

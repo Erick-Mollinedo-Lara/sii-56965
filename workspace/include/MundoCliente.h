@@ -11,7 +11,7 @@
 #if _MSC_VER > 1000
 #pragma once
 #endif // _MSC_VER > 1000
-
+#include "Socket.h"
 #include "Esfera.h"
 #include "Raqueta.h"
 
@@ -20,8 +20,7 @@ class CMundo
 protected:
 
 DatosMemCompartida *memoriaCompartida; // Para el bot (mmap)
-int fd_coord;            // Tubería 1: Servidor -> Cliente (lectura)
-int fd_teclas;          // Tubería 2: Cliente -> Servidor (escritura)
+Socket cliente;
 
 public:
 	void Init();

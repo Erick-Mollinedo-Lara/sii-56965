@@ -310,6 +310,33 @@ Raqueta.cpp.s:
 	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/bot.dir/build.make src/CMakeFiles/bot.dir/Raqueta.cpp.s
 .PHONY : Raqueta.cpp.s
 
+Socket.o: Socket.cpp.o
+.PHONY : Socket.o
+
+# target to build an object file
+Socket.cpp.o:
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/servidor.dir/build.make src/CMakeFiles/servidor.dir/Socket.cpp.o
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/cliente.dir/build.make src/CMakeFiles/cliente.dir/Socket.cpp.o
+.PHONY : Socket.cpp.o
+
+Socket.i: Socket.cpp.i
+.PHONY : Socket.i
+
+# target to preprocess a source file
+Socket.cpp.i:
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/servidor.dir/build.make src/CMakeFiles/servidor.dir/Socket.cpp.i
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/cliente.dir/build.make src/CMakeFiles/cliente.dir/Socket.cpp.i
+.PHONY : Socket.cpp.i
+
+Socket.s: Socket.cpp.s
+.PHONY : Socket.s
+
+# target to generate assembly for a file
+Socket.cpp.s:
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/servidor.dir/build.make src/CMakeFiles/servidor.dir/Socket.cpp.s
+	cd /home/erick/Escritorio/practicas/sii-56965/workspace/build && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/cliente.dir/build.make src/CMakeFiles/cliente.dir/Socket.cpp.s
+.PHONY : Socket.cpp.s
+
 Vector2D.o: Vector2D.cpp.o
 .PHONY : Vector2D.o
 
@@ -463,6 +490,9 @@ help:
 	@echo "... Raqueta.o"
 	@echo "... Raqueta.i"
 	@echo "... Raqueta.s"
+	@echo "... Socket.o"
+	@echo "... Socket.i"
+	@echo "... Socket.s"
 	@echo "... Vector2D.o"
 	@echo "... Vector2D.i"
 	@echo "... Vector2D.s"

@@ -23,21 +23,15 @@
 
 CMundo::CMundo()
 {
-fd_coord=-1;
-fd_teclas=-1;
 
 	Init();
+	
 }
 
 CMundo::~CMundo()
 {
-if (fd_coord != -1) {
-        close(fd_coord);
-        unlink("/tmp/fifo_coord");
-    }
-    if (fd_teclas != -1) {
-        close(fd_teclas);
-    }
+conexion.Close();
+servidor.Close();
 }
 
 void CMundo::InitGL()
@@ -129,20 +123,40 @@ void CMundo::OnDraw()
 	glutSwapBuffers();
 }
 
+
+void CMundo::OnKeyboardDown(unsigned char key, int x, int y)
+{
+
+}
+
+
+void* hilo_comandos(void* d)
+{
+    CMundo* p = (CMundo*) d;
+    p->RecibeComandosJugador();
+    return NULL;
+}
+
+void CMundo::RecibeComandosJugador()
+{
+    while (1) {
+        usleep(10);
+        char cad[100];
+        int n = conexion.Receive(cad, sizeof(cad));
+        if (n <= 0) break;
+
+        unsigned char key;
+        sscanf(cad, "%c", &key);
+        if (key == 's') { jugador1.velocidad.y = -8; }
+        if (key == 'w') { jugador1.velocidad.y = 8;  }
+        if (key == 'x') { jugador1.velocidad.y = 0;  }
+        if (key == 'l') { jugador2.velocidad.y = -8; }
+        if (key == 'o') { jugador2.velocidad.y = 8;  }
+    }
+}
+
 void CMundo::OnTimer(int value)
 {
-	// Enviar coordenadas y puntos al cliente por FIFO 1
-if (fd_coord != -1) {
-    char cad[200];
-    sprintf(cad, "%f %f %f %f %f %f %f %f %f %f %d %d",
-            esfera.centro.x, esfera.centro.y,
-            jugador1.x1, jugador1.y1, jugador1.x2, jugador1.y2,
-            jugador2.x1, jugador2.y1, jugador2.x2, jugador2.y2,
-            puntos1, puntos2);
-    write(fd_coord, cad, strlen(cad) + 1);
-}
-	// =========================================================
-
 	jugador1.Mueve(0.025f);
 	jugador2.Mueve(0.025f);
 	esfera.Mueve(0.025f);
@@ -174,49 +188,15 @@ if (fd_coord != -1) {
 		puntos1++;
 	}
 
+	// Enviar coordenadas y puntos actualizados al cliente por Socket
+	char cad[200];
+	sprintf(cad, "%f %f %f %f %f %f %f %f %f %f %d %d",
+			esfera.centro.x, esfera.centro.y,
+			jugador1.x1, jugador1.y1, jugador1.x2, jugador1.y2,
+			jugador2.x1, jugador2.y1, jugador2.x2, jugador2.y2,
+			puntos1, puntos2);
+	conexion.Send(cad, strlen(cad) + 1);
 }
-
-
-void CMundo::OnKeyboardDown(unsigned char key, int x, int y)
-{
-	switch(key)
-	{
-//	case 'a':jugador1.velocidad.x=-1;break;
-//	case 'd':jugador1.velocidad.x=1;break;
-	case 's':jugador1.velocidad.y=-4;break;
-	case 'w':jugador1.velocidad.y=4;break;
-	case 'l':jugador2.velocidad.y=-4;break;
-	case 'o':jugador2.velocidad.y=4;break;
-
-	}
-}
-
-
-void* hilo_comandos(void* d)
-{
-    CMundo* p = (CMundo*) d;
-    p->RecibeComandosJugador();
-    return NULL;
-}
-
-void CMundo::RecibeComandosJugador()
-{
-    while (1) {
-        usleep(10);
-        char cad[100];
-        int n = read(fd_teclas, cad, sizeof(cad));
-        if (n > 0) {
-            unsigned char key;
-            sscanf(cad, "%c", &key);
-            if (key == 's') jugador1.velocidad.y = -8;
-            if (key == 'w') jugador1.velocidad.y = 8;
-            if (key == 'x') jugador1.velocidad.y = 0; // Para detener la raqueta del bot
-            if (key == 'l') jugador2.velocidad.y = -8;
-            if (key == 'o') jugador2.velocidad.y = 8;
-        }
-    }
-}
-
 void CMundo::Init()
 {
 
@@ -251,19 +231,26 @@ void CMundo::Init()
 	jugador2.x1=6;jugador2.y1=-1;
 	jugador2.x2=6;jugador2.y2=1;
 	
-	
-	// 1. Tubería Servidor -> Cliente (Coordenadas)
-mkfifo("/tmp/fifo_coord", 0666);
-std::cout << "Servidor esperando al cliente..." << std::endl;
-fd_coord = open("/tmp/fifo_coord", O_WRONLY);
+	char ip[] = "127.0.0.1";
+servidor.InitServer(ip, 5000);
+std::cout << "Servidor esperando cliente en 127.0.0.1:5000..." << std::endl;
 
-// 2. Tubería Cliente -> Servidor (Teclas)
-while ((fd_teclas = open("/tmp/fifo_teclas", O_RDONLY)) == -1) {
-    usleep(10000); // Esperar si el cliente aún está creando la FIFO
+conexion = servidor.Accept();
+
+// Recibir e imprimir el nombre del cliente
+char nombre[100] = "";
+int n = conexion.Receive(nombre, sizeof(nombre));
+if (n > 0) {
+    std::cout << "Cliente conectado: " << nombre << std::endl;
 }
-std::cout << "Cliente conectado al servidor." << std::endl;
+
+// Lanzar el hilo que escucha las teclas por el socket
+pthread_create(&thid1, NULL, hilo_comandos, this);
 
 // 3. Lanzar el hilo que escucha las teclas del cliente
-pthread_create(&thid1, NULL, hilo_comandos, this);
+    pthread_create(&thid1, NULL, hilo_comandos, this);
 	
 }
+
+
+

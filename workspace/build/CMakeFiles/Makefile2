@@ -102,12 +102,12 @@ src/clean: src/CMakeFiles/bot.dir/clean
 src/CMakeFiles/servidor.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/servidor.dir/build.make src/CMakeFiles/servidor.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/servidor.dir/build.make src/CMakeFiles/servidor.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=16,17,18,19,20,21,22 "Built target servidor"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=17,18,19,20,21,22,23,24 "Built target servidor"
 .PHONY : src/CMakeFiles/servidor.dir/all
 
 # Build rule for subdir invocation for target.
 src/CMakeFiles/servidor.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles 8
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/servidor.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles 0
 .PHONY : src/CMakeFiles/servidor.dir/rule
@@ -128,12 +128,12 @@ src/CMakeFiles/servidor.dir/clean:
 src/CMakeFiles/cliente.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/cliente.dir/build.make src/CMakeFiles/cliente.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/cliente.dir/build.make src/CMakeFiles/cliente.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=7,8,9,10,11,12,13 "Built target cliente"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=7,8,9,10,11,12,13,14 "Built target cliente"
 .PHONY : src/CMakeFiles/cliente.dir/all
 
 # Build rule for subdir invocation for target.
 src/CMakeFiles/cliente.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles 7
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles 8
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/cliente.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles 0
 .PHONY : src/CMakeFiles/cliente.dir/rule
@@ -154,7 +154,7 @@ src/CMakeFiles/cliente.dir/clean:
 src/CMakeFiles/logger.dir/all:
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/logger.dir/build.make src/CMakeFiles/logger.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/logger.dir/build.make src/CMakeFiles/logger.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=14,15 "Built target logger"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/erick/Escritorio/practicas/sii-56965/workspace/build/CMakeFiles --progress-num=15,16 "Built target logger"
 .PHONY : src/CMakeFiles/logger.dir/all
 
 # Build rule for subdir invocation for target.
